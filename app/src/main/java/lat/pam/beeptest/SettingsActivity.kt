@@ -27,24 +27,27 @@ class SettingsActivity : AppCompatActivity() {
         // Switch
         binding.switchSound.isChecked = prefs.sound
         binding.switchHaptic.isChecked = prefs.haptic
+        binding.switchVoiceGuide.isChecked = prefs.voiceGuide
         binding.switchKeepOn.isChecked = prefs.keepScreenOn
+
         binding.switchSound.setOnCheckedChangeListener { _, c -> prefs.sound = c }
         binding.switchHaptic.setOnCheckedChangeListener { _, c -> prefs.haptic = c }
+        binding.switchVoiceGuide.setOnCheckedChangeListener { _, c -> prefs.voiceGuide = c }
         binding.switchKeepOn.setOnCheckedChangeListener { _, c -> prefs.keepScreenOn = c }
 
-        // Chip hitung mundur
+        // Chip hitung mundur: 0, 3, 5 dtk
+        binding.chip0.setOnClickListener { setCountdown(0) }
         binding.chip3.setOnClickListener { setCountdown(3) }
         binding.chip5.setOnClickListener { setCountdown(5) }
-        binding.chip10.setOnClickListener { setCountdown(10) }
         renderChips()
     }
 
     override fun onResume() {
         super.onResume()
-        // refresh data diri (bisa berubah setelah kembali dari ProfileActivity)
-        binding.tvName.text = prefs.name.ifBlank { "-" }
+        // Refresh data diri
+        binding.tvName.text = prefs.name.ifBlank { "Fulan" }
         binding.tvAge.text =
-            if (prefs.hasProfile) getString(R.string.age_value, prefs.ageYears()) else "-"
+            if (prefs.hasProfile) getString(R.string.age_value, prefs.ageYears()) else "20 tahun"
         binding.tvGender.text =
             getString(if (prefs.isMale) R.string.male else R.string.female)
     }
@@ -55,9 +58,9 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun renderChips() {
+        styleChip(binding.chip0, prefs.countdown == 0)
         styleChip(binding.chip3, prefs.countdown == 3)
         styleChip(binding.chip5, prefs.countdown == 5)
-        styleChip(binding.chip10, prefs.countdown == 10)
     }
 
     private fun styleChip(chip: TextView, selected: Boolean) {
@@ -65,7 +68,7 @@ class SettingsActivity : AppCompatActivity() {
             if (selected) R.drawable.bg_chip_selected else R.drawable.bg_chip_unselected
         )
         chip.setTextColor(
-            ContextCompat.getColor(this, if (selected) R.color.surface else R.color.text_primary)
+            ContextCompat.getColor(this, if (selected) R.color.pure_white else R.color.text_primary)
         )
     }
 }

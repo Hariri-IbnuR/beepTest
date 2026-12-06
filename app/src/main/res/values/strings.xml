@@ -40,38 +40,56 @@
     <string name="save_data">Simpan Data</string>
     <string name="local_note">Data tersimpan secara lokal di perangkatmu.</string>
 
-    <!-- BARU: Splash -->
-    <string name="splash_subtitle">Uji daya tahan aerobikmu</string>
-    <string name="splash_loading">MENYIAPKAN LINTASAN...</string>
-    <string name="splash_version">v1.0.0</string>
+    <!-- Splash -->
+    <string name="splash_subtitle">Uji daya tahan aerobikmu · 20 Meter</string>
+    <string name="splash_loading">MEMUAT SESI LATIHAN...</string>
+    <string name="splash_version">v1.0</string>
 
-    <!-- BARU: Hasil -->
+    <!-- Result / Summary -->
     <string name="result_title">Kerja bagus!</string>
-    <string name="result_subtitle">Kamu berhasil menyelesaikan tes hari ini.</string>
+    <string name="result_subtitle">Kamu menyelesaikan sesi hari ini dengan kuat.</string>
     <string name="final_score">SKOR AKHIR</string>
     <string name="fitness_category">Kategori Kebugaran</string>
-    <string name="vo2_max">VO2 Max</string>
-    <string name="vo2_unit">ml/kg/min</string>
-    <string name="test_duration">Durasi Tes</string>
+    <string name="vo2_max">EST. VO2 MAX</string>
+    <string name="vo2_unit">ml/kg/menit</string>
+    <string name="test_duration">DURASI</string>
     <string name="minutes">menit</string>
-    <string name="final_speed">Kecepatan Akhir</string>
-    <string name="final_speed_desc">%1$s km/jam · Jarak total %2$s m</string>
+    <string name="final_speed">KECEPATAN SHUTTLE</string>
+    <string name="max_speed_label">KEC. MAKS</string>
+    <string name="distance_label">JARAK</string>
+    <string name="speed_unit">km/jam</string>
+    <string name="distance_unit">meter</string>
+    <string name="final_speed_desc">Maks. di Stage %1$d · Shuttle %2$d | %3$s km/jam</string>
     <string name="save_to_history">Simpan ke Riwayat</string>
     <string name="retry_test">Ulangi Tes</string>
     <string name="back_home">Kembali ke Beranda</string>
     <string name="saved_ok">Hasil tersimpan di riwayat</string>
 
-    <!-- BARU: Riwayat -->
-    <string name="history_title">Riwayat</string>
-    <string name="history_subtitle">Pantau perkembangan daya tahanmu.</string>
+    <!-- History -->
+    <string name="history_title">Riwayat Tes</string>
+    <string name="history_subtitle">Pantau progres kebugaranmu.</string>
     <string name="progress_label">PROGRES STAGE</string>
-    <string name="progress_title">Tren Performa</string>
+    <string name="progress_title">Terus meningkat</string>
+    <string name="previous_tests">Tes Sebelumnya</string>
+    <string name="total_tests_count">%1$d tes</string>
     <string name="newest">Terbaru</string>
+    <string name="best_badge">TERBAIK</string>
     <string name="history_empty">Belum ada riwayat tes.\nMulai tes pertamamu!</string>
     <string name="history_vo2">VO2 Max %1$s</string>
     <string name="history_stage">Stage %1$d · Shuttle %2$d</string>
 
-    <!-- BARU: Pengaturan -->
+    <!-- Detail History -->
+    <string name="detail_history_title">DETAIL RIWAYAT</string>
+    <string name="total_shuttle_count">%1$d shuttle total</string>
+    <string name="stage_breakdown_title">Rincian Stage &amp; Shuttle</string>
+    <string name="stage_breakdown_sub">Kecepatan dan jumlah shuttle per tahap</string>
+    <string name="total_stages_badge">%1$d Stage</string>
+    <string name="export_section_title">EKSPOR LAPORAN TES</string>
+    <string name="export_pdf">Ekspor PDF</string>
+    <string name="export_png">Ekspor PNG</string>
+    <string name="export_note">Mencakup rincian lengkap Stage &amp; Shuttle untuk sesi ini.</string>
+
+    <!-- Settings -->
     <string name="settings_title">Pengaturan</string>
     <string name="personal_data">DATA DIRI</string>
     <string name="edit">Ubah</string>
@@ -79,15 +97,27 @@
     <string name="age">Usia</string>
     <string name="age_value">%1$d tahun</string>
     <string name="sound_title">Suara Bleep</string>
-    <string name="sound_desc">Bunyi bleep tiap interval</string>
+    <string name="sound_desc">Bunyi isyarat tiap shuttle</string>
+    <string name="voice_guide_title">Panduan Suara</string>
+    <string name="voice_guide_desc">Sebutkan pergantian Stage</string>
     <string name="keep_on_title">Layar Tetap Menyala</string>
     <string name="keep_on_desc">Cegah layar mati saat tes</string>
-    <string name="countdown_title">Hitung Mundur Awal</string>
+    <string name="countdown_title">Hitungan Mundur Awal</string>
     <string name="countdown_desc">Jeda sebelum tes dimulai</string>
-    <string name="chip_3">3 detik</string>
-    <string name="chip_5">5 detik</string>
-    <string name="chip_10">10 detik</string>
+    <string name="chip_0">0 dtk</string>
+    <string name="chip_3">3 dtk</string>
+    <string name="chip_5">5 dtk</string>
     <string name="track_title">Jarak Lintasan</string>
-    <string name="track_desc">Standar bleep test</string>
-    <string name="track_value">20 meter</string>
+    <string name="track_desc">Standar Multi-Stage Test</string>
+    <string name="track_value">20 Meter</string>
+    <string name="audio_feedback">AUDIO &amp; UMPAN BALIK</string>
+    <string name="test_config">KONFIGURASI TES</string>
+
+    <!-- Fitness Categories -->
+    <string name="category_very_poor">Kurang Sekali</string>
+    <string name="category_poor">Kurang</string>
+    <string name="category_fair">Cukup</string>
+    <string name="category_good">Baik</string>
+    <string name="category_very_good">Sangat Baik</string>
+    <string name="category_excellent">Istimewa</string>
 </resources>

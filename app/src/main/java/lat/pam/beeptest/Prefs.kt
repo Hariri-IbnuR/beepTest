@@ -10,11 +10,32 @@ data class TestResult(
     val level: Int,
     val shuttle: Int,
     val vo2: Double,
-    val timestamp: Long
+    val timestamp: Long,
+    val durationMs: Long = 0L
 ) {
-    fun label() = "Stage $level - Shuttle $shuttle"
+    val id: String get() = "$timestamp-$level-$shuttle"
+
+    fun label() = "Stage $level · Shuttle $shuttle"
+
     fun dateLabel(): String =
         SimpleDateFormat("d MMM yyyy", Locale("id", "ID")).format(Date(timestamp))
+
+    fun fullDateLabel(): String =
+        SimpleDateFormat("d MMMM yyyy", Locale("id", "ID")).format(Date(timestamp))
+
+    fun totalSec(): Long =
+        if (durationMs > 0) durationMs / 1000
+        else {
+            var sec = 0.0
+            for (l in 1 until level) sec += BeepTestEngine.stageSeconds(l)
+            sec += BeepTestEngine.shuttleSeconds(level) * shuttle
+            sec.toLong()
+        }
+
+    fun formattedDuration(): String {
+        val s = totalSec()
+        return String.format(Locale.US, "%02d:%02d", s / 60, s % 60)
+    }
 }
 
 class Prefs(context: Context) {
@@ -37,26 +58,28 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("haptic", true)
         set(v) = sp.edit().putBoolean("haptic", v).apply()
 
-    // ---------- BARU (halaman Pengaturan) ----------
     var sound: Boolean
         get() = sp.getBoolean("sound", true)
         set(v) = sp.edit().putBoolean("sound", v).apply()
 
+    var voiceGuide: Boolean
+        get() = sp.getBoolean("voice_guide", true)
+        set(v) = sp.edit().putBoolean("voice_guide", v).apply()
+
     var keepScreenOn: Boolean
-        get() = sp.getBoolean("keep_on", false)
+        get() = sp.getBoolean("keep_on", true)
         set(v) = sp.edit().putBoolean("keep_on", v).apply()
 
-    /** Hitung mundur sebelum tes (detik): 3 / 5 / 10 */
+    /** Hitung mundur awal (detik): 0 / 3 / 5 */
     var countdown: Int
-        get() = sp.getInt("countdown", 5)
+        get() = sp.getInt("countdown", 3)
         set(v) = sp.edit().putInt("countdown", v).apply()
-    // ------------------------------------------------
 
     val hasProfile: Boolean get() = name.isNotBlank() && birthDate.isNotBlank()
 
     fun ageYears(): Int {
         val fmt = SimpleDateFormat("MM/dd/yyyy", Locale.US)
-        val born = runCatching { fmt.parse(birthDate) }.getOrNull() ?: return 18
+        val born = runCatching { fmt.parse(birthDate) }.getOrNull() ?: return 20
         val b = Calendar.getInstance().apply { time = born }
         val n = Calendar.getInstance()
         var age = n.get(Calendar.YEAR) - b.get(Calendar.YEAR)
@@ -65,7 +88,7 @@ class Prefs(context: Context) {
     }
 
     fun saveResult(r: TestResult) {
-        val line = "${r.level}|${r.shuttle}|${r.vo2}|${r.timestamp}"
+        val line = "${r.level}|${r.shuttle}|${r.vo2}|${r.timestamp}|${r.durationMs}"
         val old = sp.getString("history", "") ?: ""
         sp.edit().putString("history", if (old.isEmpty()) line else "$line\n$old").apply()
     }
@@ -78,8 +101,17 @@ class Prefs(context: Context) {
             .mapNotNull {
                 val p = it.split("|")
                 if (p.size < 4) null
-                else TestResult(p[0].toInt(), p[1].toInt(), p[2].toDouble(), p[3].toLong())
+                else {
+                    val lvl = p[0].toIntOrNull() ?: 1
+                    val sht = p[1].toIntOrNull() ?: 0
+                    val v = p[2].toDoubleOrNull() ?: 0.0
+                    val ts = p[3].toLongOrNull() ?: System.currentTimeMillis()
+                    val dur = if (p.size >= 5) p[4].toLongOrNull() ?: 0L else 0L
+                    TestResult(lvl, sht, v, ts, dur)
+                }
             }
 
     fun lastResult(): TestResult? = history().firstOrNull()
+
+    fun bestResult(): TestResult? = history().maxByOrNull { it.vo2 }
 }

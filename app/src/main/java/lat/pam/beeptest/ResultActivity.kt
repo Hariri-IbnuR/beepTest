@@ -32,24 +32,30 @@ class ResultActivity : AppCompatActivity() {
         val vo2 = intent.getDoubleExtra(EXTRA_VO2, 0.0)
         val durationMs = intent.getLongExtra(EXTRA_DURATION_MS, 0L)
 
-        val id = Locale("id", "ID")
-        val speed = String.format(id, "%.1f", BeepTestEngine.speedKmh(level))
-        val distance = String.format(id, "%,d", BeepTestEngine.totalDistance(level, shuttle))
+        val idLocale = Locale("id", "ID")
+        val speedStr = String.format(idLocale, "%.1f", BeepTestEngine.speedKmh(level))
         val totalSec = durationMs / 1000
 
         binding.tvStageValue.text = level.toString()
         binding.tvShuttleValue.text = shuttle.toString()
-        binding.tvCategory.text = BeepTestEngine.category(vo2, prefs.isMale)
-        binding.tvVo2.text = String.format(id, "%.1f", vo2)
+        binding.tvCategory.text = BeepTestEngine.category(level, shuttle, prefs.isMale, prefs.ageYears())
+        binding.tvVo2.text = String.format(idLocale, "%.1f", vo2)
         binding.tvDuration.text = String.format(Locale.US, "%02d:%02d", totalSec / 60, totalSec % 60)
-        binding.tvSpeedDesc.text = getString(R.string.final_speed_desc, speed, distance)
+        binding.tvSpeedDesc.text = getString(R.string.final_speed_desc, level, shuttle, speedStr)
 
         binding.btnSave.setOnClickListener {
             if (saved) return@setOnClickListener
             saved = true
-            prefs.saveResult(TestResult(level, shuttle, vo2, System.currentTimeMillis()))
+            val now = System.currentTimeMillis()
+            val newResult = TestResult(level, shuttle, vo2, now, durationMs)
+            prefs.saveResult(newResult)
             Toast.makeText(this, R.string.saved_ok, Toast.LENGTH_SHORT).show()
-            startActivity(Intent(this, HistoryActivity::class.java))
+
+            // Buka langsung Detail History untuk hasil ini!
+            startActivity(
+                Intent(this, DetailHistoryActivity::class.java)
+                    .putExtra(DetailHistoryActivity.EXTRA_TIMESTAMP, now)
+            )
             finish()
         }
 

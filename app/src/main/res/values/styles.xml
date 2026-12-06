@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Display LG: Title & Headings (Afacad Flux 700 Bold) -->
+    <style name="TextAppearance.BleepTest.Display" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/afacad_flux</item>
+        <item name="android:fontFamily">@font/afacad_flux</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <!-- Body SM: Body & Labels (Radio Canada Big 400 Regular) -->
+    <style name="TextAppearance.BleepTest.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/radio_canada_big</item>
+        <item name="android:fontFamily">@font/radio_canada_big</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- Mono SM: Timers, Scores & Monospace Numbers (Source Code Pro 600) -->
+    <style name="TextAppearance.BleepTest.Mono" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/source_code_pro</item>
+        <item name="android:fontFamily">@font/source_code_pro</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <!-- Sleek MaterialSwitch style -->
+    <style name="Widget.BleepTest.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="trackTint">@color/switch_track_color</item>
+        <item name="thumbTint">@color/switch_thumb_color</item>
+        <item name="useMaterialThemeColors">false</item>
+    </style>
+</resources>

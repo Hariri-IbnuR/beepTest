@@ -11,6 +11,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="52dp"
+        android:fontFamily="@font/afacad_flux"
         android:letterSpacing="0.2"
         android:text="@string/brand"
         android:textColor="@color/brand_light"
@@ -40,16 +41,18 @@
                 android:layout_width="56dp"
                 android:layout_height="56dp"
                 android:layout_gravity="center"
+                android:contentDescription="@string/app_name"
                 android:src="@drawable/ic_run"
-                app:tint="@color/text_primary" />
+                app:tint="@color/slate_dark" />
         </FrameLayout>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
+            android:fontFamily="@font/afacad_flux"
             android:text="@string/app_name"
-            android:textColor="@color/surface"
+            android:textColor="@color/pure_white"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -57,6 +60,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:fontFamily="@font/radio_canada_big"
             android:text="@string/splash_subtitle"
             android:textColor="@color/brand_light"
             android:textSize="14sp" />
@@ -78,7 +82,7 @@
             android:layout_height="wrap_content"
             android:max="100"
             android:progress="67"
-            app:indicatorColor="@color/primary"
+            app:indicatorColor="@color/sky_blue"
             app:trackColor="@color/navy"
             app:trackCornerRadius="3dp"
             app:trackThickness="6dp" />
@@ -87,6 +91,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:fontFamily="@font/source_code_pro"
             android:letterSpacing="0.1"
             android:text="@string/splash_loading"
             android:textColor="@color/brand_light"
@@ -97,6 +102,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
+            android:fontFamily="@font/source_code_pro"
             android:text="@string/splash_version"
             android:textColor="@color/brand_light"
             android:textSize="11sp" />

@@ -14,7 +14,9 @@ import androidx.core.content.ContextCompat
 import kotlin.math.ceil
 import kotlin.math.floor
 
-/** Grafik garis sederhana sesuai desain (grid putus-putus, area gradasi, titik putih). */
+/**
+ * Grafik garis presisi sesuai spesifikasi UI/UX (grid putus-putus #DBE3EE, garis #0284C7, area gradasi #38BDF8, titik putih #FFFFFF).
+ */
 class LineChartView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
@@ -29,7 +31,7 @@ class LineChartView @JvmOverloads constructor(
         TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, v, resources.displayMetrics)
 
     private val gridPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.outline)
+        color = ContextCompat.getColor(context, R.color.outline_variant)
         style = Paint.Style.STROKE
         strokeWidth = 1f * d
         pathEffect = DashPathEffect(floatArrayOf(4f * d, 3f * d), 0f)
@@ -39,15 +41,15 @@ class LineChartView @JvmOverloads constructor(
         textSize = sp(10f)
     }
     private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.primary)
+        color = ContextCompat.getColor(context, R.color.chart_stroke)
         style = Paint.Style.STROKE
-        strokeWidth = 3.4f * d
+        strokeWidth = 3.2f * d
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
     }
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
     private val dotFill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.surface)
+        color = ContextCompat.getColor(context, R.color.surface_container)
         style = Paint.Style.FILL
     }
     private val dotStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -71,9 +73,9 @@ class LineChartView @JvmOverloads constructor(
         val top = 8f * d
         val bottom = height - 24f * d
 
-        // Sumbu Y: 4 garis, kelipatan 3 langkah
-        val lower = (floor(values.min()).toInt() - 1).coerceAtLeast(0)
-        var range = (ceil(values.max()).toInt() - lower).coerceAtLeast(3)
+        // Sumbu Y: 4 garis
+        val lower = (floor(values.minOrNull() ?: 0f).toInt() - 1).coerceAtLeast(0)
+        var range = (ceil(values.maxOrNull() ?: 10f).toInt() - lower).coerceAtLeast(3)
         range = ((range + 2) / 3) * 3
         val upper = lower + range
         val step = range / 3f
@@ -99,8 +101,14 @@ class LineChartView @JvmOverloads constructor(
         values.forEachIndexed { i, v ->
             val x = xFor(i)
             val y = yFor(v)
-            if (i == 0) { line.moveTo(x, y); area.moveTo(x, bottom); area.lineTo(x, y) }
-            else { line.lineTo(x, y); area.lineTo(x, y) }
+            if (i == 0) {
+                line.moveTo(x, y)
+                area.moveTo(x, bottom)
+                area.lineTo(x, y)
+            } else {
+                line.lineTo(x, y)
+                area.lineTo(x, y)
+            }
         }
         area.lineTo(xFor(values.lastIndex), bottom)
         area.close()

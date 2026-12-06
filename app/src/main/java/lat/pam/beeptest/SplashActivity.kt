@@ -17,7 +17,6 @@ class SplashActivity : AppCompatActivity() {
     private val handler = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Desain hanya mode terang
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
         super.onCreate(savedInstanceState)
         val binding = ActivitySplashBinding.inflate(layoutInflater)
@@ -26,8 +25,13 @@ class SplashActivity : AppCompatActivity() {
 
         @Suppress("DEPRECATION")
         window.statusBarColor = ContextCompat.getColor(this, R.color.deep_blue)
-        // ikon status bar putih di atas latar biru
-        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = false
+        @Suppress("DEPRECATION")
+        window.navigationBarColor = ContextCompat.getColor(this, R.color.deep_blue)
+
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
 
         ValueAnimator.ofInt(0, 100).apply {
             duration = 1800
@@ -39,7 +43,7 @@ class SplashActivity : AppCompatActivity() {
         handler.postDelayed({
             startActivity(Intent(this, MainActivity::class.java))
             finish()
-        }, 2000)
+        }, 2200)
     }
 
     override fun onDestroy() {
