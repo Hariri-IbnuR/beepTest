@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bleep Test</string>
+    <string name="home_title">Siap berlari?</string>
+    <string name="home_subtitle">Uji daya tahan aerobikmu hari ini.</string>
+    <string name="start_test">Mulai Tes</string>
+    <string name="tap_to_start">Ketuk untuk mulai</string>
+    <string name="last_result_label">HASIL TERAKHIR</string>
+    <string name="no_result">Belum ada hasil</string>
+    <string name="guide_label">PANDUAN LINTASAN 20 METER</string>
+    <string name="guide_title">Siapkan lintasan 20m</string>
+    <string name="guide_desc">Letakkan dua penanda berjarak tepat 20 meter di permukaan datar.</string>
+    <string name="haptic_title">Getaran Haptik</string>
+    <string name="haptic_desc">Bergetar setiap bunyi bleep</string>
+    <string name="nav_test">Tes</string>
+    <string name="nav_history">Riwayat</string>
+    <string name="test_running">TES BERLANGSUNG</string>
+    <string name="stage">STAGE</string>
+    <string name="shuttle">SHUTTLE</string>
+    <string name="seconds">DETIK</string>
+    <string name="keep_rhythm">Pertahankan ritme</string>
+    <string name="return_after_beep">Berbalik setelah bunyi bleep</string>
+    <string name="tap_to_end">KETUK UNTUK AKHIRI</string>
+    <string name="end_hint">Akhiri ketika 2x gagal mencapai 20 meter</string>
+    <string name="profile_title">Data Diri</string>
+    <string name="profile_subtitle">Lengkapi profil untuk estimasi VO2 Max yang akurat.</string>
+    <string name="full_name">Nama Lengkap</string>
+    <string name="birth_date">Tanggal Lahir</string>
+    <string name="gender">Jenis Kelamin</string>
+    <string name="male">Laki-laki</string>
+    <string name="female">Perempuan</string>
+    <string name="save_data">Simpan Data</string>
+    <string name="local_note">Data tersimpan secara lokal di perangkatmu.</string>
+    <string name="brand">BLEEP TEST</string>
+</resources>

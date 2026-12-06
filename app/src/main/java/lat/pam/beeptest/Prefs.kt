@@ -1,0 +1,69 @@
+package lat.pam.beeptest
+
+import android.content.Context
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
+
+data class TestResult(
+    val level: Int,
+    val shuttle: Int,
+    val vo2: Double,
+    val timestamp: Long
+) {
+    fun label() = "Stage $level - Shuttle $shuttle"
+    fun dateLabel(): String =
+        SimpleDateFormat("d MMM yyyy", Locale("id", "ID")).format(Date(timestamp))
+}
+
+class Prefs(context: Context) {
+    private val sp = context.getSharedPreferences("bleep_prefs", Context.MODE_PRIVATE)
+
+    var name: String
+        get() = sp.getString("name", "") ?: ""
+        set(v) = sp.edit().putString("name", v).apply()
+
+    /** Format MM/dd/yyyy */
+    var birthDate: String
+        get() = sp.getString("birth", "") ?: ""
+        set(v) = sp.edit().putString("birth", v).apply()
+
+    var isMale: Boolean
+        get() = sp.getBoolean("male", true)
+        set(v) = sp.edit().putBoolean("male", v).apply()
+
+    var haptic: Boolean
+        get() = sp.getBoolean("haptic", true)
+        set(v) = sp.edit().putBoolean("haptic", v).apply()
+
+    val hasProfile: Boolean get() = name.isNotBlank() && birthDate.isNotBlank()
+
+    fun ageYears(): Int {
+        val fmt = SimpleDateFormat("MM/dd/yyyy", Locale.US)
+        val born = runCatching { fmt.parse(birthDate) }.getOrNull() ?: return 18
+        val b = Calendar.getInstance().apply { time = born }
+        val n = Calendar.getInstance()
+        var age = n.get(Calendar.YEAR) - b.get(Calendar.YEAR)
+        if (n.get(Calendar.DAY_OF_YEAR) < b.get(Calendar.DAY_OF_YEAR)) age--
+        return age.coerceAtLeast(1)
+    }
+
+    fun saveResult(r: TestResult) {
+        val line = "${r.level}|${r.shuttle}|${r.vo2}|${r.timestamp}"
+        val old = sp.getString("history", "") ?: ""
+        sp.edit().putString("history", if (old.isEmpty()) line else "$line\n$old").apply()
+    }
+
+    fun history(): List<TestResult> =
+        (sp.getString("history", "") ?: "")
+            .lines()
+            .filter { it.isNotBlank() }
+            .mapNotNull {
+                val p = it.split("|")
+                if (p.size < 4) null
+                else TestResult(p[0].toInt(), p[1].toInt(), p[2].toDouble(), p[3].toLong())
+            }
+
+    fun lastResult(): TestResult? = history().firstOrNull()
+}
