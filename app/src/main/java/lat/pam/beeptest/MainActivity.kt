@@ -15,6 +15,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.applySystemBarsPadding()
         prefs = Prefs(this)
 
         // Pertama kali: minta data diri
@@ -31,20 +32,24 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        // BERUBAH: gear sekarang membuka Pengaturan (bukan langsung Data Diri)
         binding.btnSettings.setOnClickListener {
-            startActivity(Intent(this, ProfileActivity::class.java))
+            startActivity(Intent(this, SettingsActivity::class.java))
         }
 
-        binding.switchHaptic.isChecked = prefs.haptic
+        // BARU: kartu "Hasil Terakhir" membuka Riwayat
+        binding.cardLastResult.setOnClickListener {
+            startActivity(Intent(this, HistoryActivity::class.java))
+        }
+
         binding.switchHaptic.setOnCheckedChangeListener { _, checked -> prefs.haptic = checked }
 
         binding.bottomNav.selectedItemId = R.id.nav_test
         binding.bottomNav.setOnItemSelectedListener {
             when (it.itemId) {
                 R.id.nav_history -> {
-                    // TODO: buka HistoryActivity (prefs.history())
-                    Toast.makeText(this, "Riwayat: ${prefs.history().size} tes", Toast.LENGTH_SHORT).show()
-                    binding.bottomNav.selectedItemId = R.id.nav_test
+                    // BERUBAH: buka HistoryActivity, tab tetap di "Tes"
+                    startActivity(Intent(this, HistoryActivity::class.java))
                     false
                 }
                 else -> true
@@ -54,6 +59,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        binding.switchHaptic.isChecked = prefs.haptic   // sinkron dengan Pengaturan
         val last = prefs.lastResult()
         if (last != null) {
             binding.tvLastResult.text = "Terakhir: ${last.label()}"

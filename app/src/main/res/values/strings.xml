@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Bleep Test</string>
+    <string name="brand">BLEEP TEST</string>
+
+    <!-- Home -->
     <string name="home_title">Siap berlari?</string>
     <string name="home_subtitle">Uji daya tahan aerobikmu hari ini.</string>
     <string name="start_test">Mulai Tes</string>
@@ -14,7 +17,10 @@
     <string name="haptic_desc">Bergetar setiap bunyi bleep</string>
     <string name="nav_test">Tes</string>
     <string name="nav_history">Riwayat</string>
+
+    <!-- Test -->
     <string name="test_running">TES BERLANGSUNG</string>
+    <string name="get_ready">BERSIAP</string>
     <string name="stage">STAGE</string>
     <string name="shuttle">SHUTTLE</string>
     <string name="seconds">DETIK</string>
@@ -22,6 +28,8 @@
     <string name="return_after_beep">Berbalik setelah bunyi bleep</string>
     <string name="tap_to_end">KETUK UNTUK AKHIRI</string>
     <string name="end_hint">Akhiri ketika 2x gagal mencapai 20 meter</string>
+
+    <!-- Profile -->
     <string name="profile_title">Data Diri</string>
     <string name="profile_subtitle">Lengkapi profil untuk estimasi VO2 Max yang akurat.</string>
     <string name="full_name">Nama Lengkap</string>
@@ -31,5 +39,55 @@
     <string name="female">Perempuan</string>
     <string name="save_data">Simpan Data</string>
     <string name="local_note">Data tersimpan secara lokal di perangkatmu.</string>
-    <string name="brand">BLEEP TEST</string>
+
+    <!-- BARU: Splash -->
+    <string name="splash_subtitle">Uji daya tahan aerobikmu</string>
+    <string name="splash_loading">MENYIAPKAN LINTASAN...</string>
+    <string name="splash_version">v1.0.0</string>
+
+    <!-- BARU: Hasil -->
+    <string name="result_title">Kerja bagus!</string>
+    <string name="result_subtitle">Kamu berhasil menyelesaikan tes hari ini.</string>
+    <string name="final_score">SKOR AKHIR</string>
+    <string name="fitness_category">Kategori Kebugaran</string>
+    <string name="vo2_max">VO2 Max</string>
+    <string name="vo2_unit">ml/kg/min</string>
+    <string name="test_duration">Durasi Tes</string>
+    <string name="minutes">menit</string>
+    <string name="final_speed">Kecepatan Akhir</string>
+    <string name="final_speed_desc">%1$s km/jam · Jarak total %2$s m</string>
+    <string name="save_to_history">Simpan ke Riwayat</string>
+    <string name="retry_test">Ulangi Tes</string>
+    <string name="back_home">Kembali ke Beranda</string>
+    <string name="saved_ok">Hasil tersimpan di riwayat</string>
+
+    <!-- BARU: Riwayat -->
+    <string name="history_title">Riwayat</string>
+    <string name="history_subtitle">Pantau perkembangan daya tahanmu.</string>
+    <string name="progress_label">PROGRES STAGE</string>
+    <string name="progress_title">Tren Performa</string>
+    <string name="newest">Terbaru</string>
+    <string name="history_empty">Belum ada riwayat tes.\nMulai tes pertamamu!</string>
+    <string name="history_vo2">VO2 Max %1$s</string>
+    <string name="history_stage">Stage %1$d · Shuttle %2$d</string>
+
+    <!-- BARU: Pengaturan -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="personal_data">DATA DIRI</string>
+    <string name="edit">Ubah</string>
+    <string name="name">Nama</string>
+    <string name="age">Usia</string>
+    <string name="age_value">%1$d tahun</string>
+    <string name="sound_title">Suara Bleep</string>
+    <string name="sound_desc">Bunyi bleep tiap interval</string>
+    <string name="keep_on_title">Layar Tetap Menyala</string>
+    <string name="keep_on_desc">Cegah layar mati saat tes</string>
+    <string name="countdown_title">Hitung Mundur Awal</string>
+    <string name="countdown_desc">Jeda sebelum tes dimulai</string>
+    <string name="chip_3">3 detik</string>
+    <string name="chip_5">5 detik</string>
+    <string name="chip_10">10 detik</string>
+    <string name="track_title">Jarak Lintasan</string>
+    <string name="track_desc">Standar bleep test</string>
+    <string name="track_value">20 meter</string>
 </resources>

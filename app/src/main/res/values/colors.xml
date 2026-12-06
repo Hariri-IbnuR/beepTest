@@ -3,12 +3,21 @@
     <color name="primary">#38BDF8</color>
     <color name="primary_dark">#0369A1</color>
     <color name="primary_deep">#075985</color>
-    <color name="bg">#EFF8FF</color>
+    <color name="bg">#F0F9FF</color>
     <color name="surface">#FFFFFF</color>
     <color name="surface_tint">#E0F2FE</color>
-    <color name="icon_violet_bg">#E0E7FF</color>
+    <color name="icon_violet_bg">#DCE1FF</color>
     <color name="text_primary">#0F172A</color>
     <color name="text_secondary">#475569</color>
     <color name="border">#E2E8F0</color>
     <color name="track">#DBE4EE</color>
+
+    <!-- BARU (dari desain SVG) -->
+    <color name="deep_blue">#006398</color>
+    <color name="navy">#00354A</color>
+    <color name="text_variant">#3F4850</color>
+    <color name="outline">#DBE3EE</color>
+    <color name="brand_light">#E3F3FF</color>
+    <color name="chip_bg">#E9F1FC</color>
+    <color name="chart_stroke">#0284C7</color>
 </resources>

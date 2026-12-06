@@ -1,22 +1,25 @@
-<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-
-    <uses-permission android:name="android.permission.VIBRATE" />
-
-    <application
-        android:allowBackup="true"
-        android:label="@string/app_name"
-        android:supportsRtl="true"
-        android:theme="@style/Theme.BeepTest">
-
-        <activity android:name=".MainActivity" android:exported="true">
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <!--
+          PENTING: pertahankan atribut bawaan template-mu di <application>
+          (icon, roundIcon, dataExtractionRules, fullBackupContent, dll).
+          Yang wajib kamu salin hanya bagian <activity> di bawah.
+         -->
+    <application android:allowBackup="true" android:label="@string/app_name" android:supportsRtl="true" android:theme="@style/Theme.BeepTest">
+        <!--  BARU: Splash jadi LAUNCHER  -->
+        <activity android:name=".SplashActivity" android:exported="true">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name=".TestActivity" android:exported="false"
-            android:screenOrientation="portrait" />
-        <activity android:name=".ProfileActivity" android:exported="false" />
+        <!--  BERUBAH: MainActivity TIDAK lagi launcher (hapus intent-filter-nya)  -->
+        <activity android:name=".MainActivity" android:exported="false"/>
+        <activity android:name=".TestActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name=".ProfileActivity" android:exported="false"/>
+        <!--  BARU  -->
+        <activity android:name=".ResultActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name=".HistoryActivity" android:exported="false"/>
+        <activity android:name=".SettingsActivity" android:exported="false"/>
     </application>
 </manifest>

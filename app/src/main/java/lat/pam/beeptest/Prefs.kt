@@ -37,6 +37,21 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("haptic", true)
         set(v) = sp.edit().putBoolean("haptic", v).apply()
 
+    // ---------- BARU (halaman Pengaturan) ----------
+    var sound: Boolean
+        get() = sp.getBoolean("sound", true)
+        set(v) = sp.edit().putBoolean("sound", v).apply()
+
+    var keepScreenOn: Boolean
+        get() = sp.getBoolean("keep_on", false)
+        set(v) = sp.edit().putBoolean("keep_on", v).apply()
+
+    /** Hitung mundur sebelum tes (detik): 3 / 5 / 10 */
+    var countdown: Int
+        get() = sp.getInt("countdown", 5)
+        set(v) = sp.edit().putInt("countdown", v).apply()
+    // ------------------------------------------------
+
     val hasProfile: Boolean get() = name.isNotBlank() && birthDate.isNotBlank()
 
     fun ageYears(): Int {
@@ -55,6 +70,7 @@ class Prefs(context: Context) {
         sp.edit().putString("history", if (old.isEmpty()) line else "$line\n$old").apply()
     }
 
+    /** Terbaru di index 0 */
     fun history(): List<TestResult> =
         (sp.getString("history", "") ?: "")
             .lines()
