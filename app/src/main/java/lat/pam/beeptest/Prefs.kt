@@ -93,6 +93,15 @@ class Prefs(context: Context) {
         sp.edit().putString("history", if (old.isEmpty()) line else "$line\n$old").apply()
     }
 
+    fun deleteResult(timestamp: Long) {
+        val currentHistory = history()
+        val updated = currentHistory.filterNot { it.timestamp == timestamp }
+        val lines = updated.joinToString("\n") { r ->
+            "${r.level}|${r.shuttle}|${r.vo2}|${r.timestamp}|${r.durationMs}"
+        }
+        sp.edit().putString("history", lines).apply()
+    }
+
     /** Terbaru di index 0 */
     fun history(): List<TestResult> =
         (sp.getString("history", "") ?: "")

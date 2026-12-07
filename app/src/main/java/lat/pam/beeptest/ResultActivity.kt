@@ -36,12 +36,34 @@ class ResultActivity : AppCompatActivity() {
         val speedStr = String.format(idLocale, "%.1f", BeepTestEngine.speedKmh(level))
         val totalSec = durationMs / 1000
 
+        val categoryStr = BeepTestEngine.category(level, shuttle, prefs.isMale, prefs.ageYears())
+
+        // Dynamic encouragement message based on performance / category (Positive tone, no negative connotation!)
+        val (titleMsg, subMsg) = when (categoryStr) {
+            "Istimewa", "Sangat Baik", "Baik" -> {
+                Pair("Kerja bagus!", "Kamu menyelesaikan sesi hari ini dengan kuat.")
+            }
+            "Cukup", "Rata-rata" -> {
+                Pair("Kerja bagus!", "Pertahankan dan tingkatkan lagi pencapaianmu!")
+            }
+            "Kurang", "Kurang Sekali" -> {
+                Pair("Ayo semangat!", "Terus latih ketahanan aerobikmu, kamu pasti bisa!")
+            }
+            else -> {
+                Pair("Kerja bagus!", "Kamu menyelesaikan sesi hari ini dengan kuat.")
+            }
+        }
+
+        binding.tvResultTitle.text = titleMsg
+        binding.tvResultSubtitle.text = subMsg
+
         binding.tvStageValue.text = level.toString()
         binding.tvShuttleValue.text = shuttle.toString()
-        binding.tvCategory.text = BeepTestEngine.category(level, shuttle, prefs.isMale, prefs.ageYears())
+        binding.tvCategory.text = categoryStr
         binding.tvVo2.text = String.format(idLocale, "%.1f", vo2)
         binding.tvDuration.text = String.format(Locale.US, "%02d:%02d", totalSec / 60, totalSec % 60)
-        binding.tvSpeedDesc.text = getString(R.string.final_speed_desc, level, shuttle, speedStr)
+        binding.tvSpeedDesc.text = "Maks. di Stage $level · Shuttle $shuttle"
+        binding.tvSpeedValue.text = speedStr
 
         binding.btnSave.setOnClickListener {
             if (saved) return@setOnClickListener

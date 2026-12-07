@@ -2,6 +2,8 @@ package lat.pam.beeptest
 
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import lat.pam.beeptest.databinding.ActivityDetailHistoryBinding
@@ -94,6 +96,20 @@ class DetailHistoryActivity : AppCompatActivity() {
 
         binding.btnExportPng.setOnClickListener {
             Exporter.exportViewToPng(this, binding.root, "BleepTest_Report")
+        }
+
+        // Hapus Riwayat
+        binding.btnDeleteHistory.setOnClickListener {
+            AlertDialog.Builder(this)
+                .setTitle(R.string.delete_history_confirm_title)
+                .setMessage(R.string.delete_history_confirm_msg)
+                .setPositiveButton(R.string.delete) { _, _ ->
+                    prefs.deleteResult(result.timestamp)
+                    Toast.makeText(this, R.string.delete_ok, Toast.LENGTH_SHORT).show()
+                    finish()
+                }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
         }
     }
 }

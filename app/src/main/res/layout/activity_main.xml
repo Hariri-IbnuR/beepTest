@@ -48,7 +48,7 @@
                         android:layout_marginTop="4dp"
                         android:fontFamily="@font/afacad_flux"
                         android:text="@string/home_title"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/slate_dark"
                         android:textSize="28sp"
                         android:textStyle="bold" />
 
@@ -71,7 +71,7 @@
                     android:contentDescription="@string/settings_title"
                     android:padding="10dp"
                     android:src="@drawable/ic_settings"
-                    app:tint="@color/text_primary" />
+                    app:tint="@color/slate_dark" />
             </FrameLayout>
 
             <!-- Tombol Mulai (Large Circle) -->
@@ -84,7 +84,6 @@
                 android:layout_marginBottom="28dp"
                 android:background="@drawable/bg_start_button"
                 android:clickable="true"
-                android:elevation="6dp"
                 android:focusable="true">
 
                 <LinearLayout
@@ -99,7 +98,7 @@
                         android:layout_height="28dp"
                         android:contentDescription="@string/start_test"
                         android:src="@drawable/ic_arrow_forward"
-                        app:tint="@color/text_primary" />
+                        app:tint="@color/slate_dark" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -107,7 +106,7 @@
                         android:layout_marginTop="8dp"
                         android:fontFamily="@font/afacad_flux"
                         android:text="@string/start_test"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/slate_dark"
                         android:textSize="20sp"
                         android:textStyle="bold" />
 
@@ -117,7 +116,7 @@
                         android:layout_marginTop="4dp"
                         android:fontFamily="@font/radio_canada_big"
                         android:text="@string/tap_to_start"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/slate_dark"
                         android:textSize="12sp" />
                 </LinearLayout>
             </FrameLayout>
@@ -129,7 +128,6 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_card"
                 android:clickable="true"
-                android:elevation="2dp"
                 android:focusable="true"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
@@ -168,7 +166,7 @@
                         android:layout_marginTop="2dp"
                         android:fontFamily="@font/afacad_flux"
                         android:text="@string/no_result"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/slate_dark"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -187,7 +185,7 @@
                     android:layout_height="20dp"
                     android:contentDescription="@string/last_result_label"
                     android:src="@drawable/ic_chevron_right"
-                    app:tint="@color/text_primary" />
+                    app:tint="@color/slate_dark" />
             </LinearLayout>
 
             <!-- Panduan -->
@@ -196,7 +194,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/bg_card"
-                android:elevation="2dp"
                 android:orientation="horizontal"
                 android:padding="16dp">
 
@@ -232,7 +229,7 @@
                         android:layout_marginTop="2dp"
                         android:fontFamily="@font/afacad_flux"
                         android:text="@string/guide_title"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/slate_dark"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -254,7 +251,6 @@
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="16dp"
                 android:background="@drawable/bg_card"
-                android:elevation="2dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="16dp">
@@ -278,9 +274,9 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/afacad_flux"
+                        android:fontFamily="@font/radio_canada_big"
                         android:text="@string/haptic_title"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/slate_dark"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -310,7 +306,7 @@
         android:background="@color/surface_container"
         app:itemActiveIndicatorStyle="@style/Widget.Material3.BottomNavigationView.ActiveIndicator"
         app:itemIconTint="@color/primary_dark"
-        app:itemTextColor="@color/text_primary"
+        app:itemTextColor="@color/slate_dark"
         app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

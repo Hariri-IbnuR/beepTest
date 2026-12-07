@@ -36,7 +36,7 @@
                     android:background="@drawable/bg_circle_button"
                     android:contentDescription="@string/edit"
                     android:src="@drawable/ic_arrow_back"
-                    app:tint="@color/text_primary" />
+                    app:tint="@color/slate_dark" />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -48,6 +48,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/afacad_flux"
                         android:letterSpacing="0.05"
                         android:text="@string/detail_history_title"
                         android:textColor="@color/deep_blue"
@@ -59,7 +60,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:textColor="@color/text_primary"
+                        android:fontFamily="@font/afacad_flux"
+                        android:textColor="@color/slate_dark"
                         android:textSize="24sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -70,11 +72,12 @@
                     android:layout_height="24dp"
                     android:layout_gravity="end|center_vertical"
                     android:background="@drawable/bg_pill_blue"
+                    android:fontFamily="@font/afacad_flux"
                     android:gravity="center"
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp"
                     android:text="@string/best_badge"
-                    android:textColor="@color/text_primary"
+                    android:textColor="@color/slate_dark"
                     android:textSize="11sp"
                     android:textStyle="bold"
                     android:visibility="visible" />
@@ -87,7 +90,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:background="@drawable/bg_card_deep"
-                android:elevation="4dp"
                 android:orientation="vertical"
                 android:padding="20dp">
 
@@ -99,6 +101,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="start|center_vertical"
+                        android:fontFamily="@font/afacad_flux"
                         android:letterSpacing="0.1"
                         android:text="@string/final_score"
                         android:textColor="@color/surface"
@@ -110,6 +113,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="end|center_vertical"
+                        android:fontFamily="@font/radio_canada_big"
                         android:textColor="@color/brand_light"
                         android:textSize="12sp" />
                 </FrameLayout>
@@ -131,6 +135,7 @@
                             android:id="@+id/tvStageValue"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/afacad_flux"
                             android:textColor="@color/surface"
                             android:textSize="40sp"
                             android:textStyle="bold" />
@@ -139,6 +144,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
+                            android:fontFamily="@font/afacad_flux"
                             android:letterSpacing="0.1"
                             android:text="@string/stage"
                             android:textColor="@color/brand_light"
@@ -149,7 +155,7 @@
                     <View
                         android:layout_width="1dp"
                         android:layout_height="match_parent"
-                        android:background="@color/deep_blue" />
+                        android:background="@color/secondary" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -162,6 +168,7 @@
                             android:id="@+id/tvShuttleValue"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/afacad_flux"
                             android:textColor="@color/surface"
                             android:textSize="40sp"
                             android:textStyle="bold" />
@@ -170,6 +177,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
+                            android:fontFamily="@font/afacad_flux"
                             android:letterSpacing="0.1"
                             android:text="@string/shuttle"
                             android:textColor="@color/brand_light"
@@ -192,6 +200,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:fontFamily="@font/radio_canada_big"
                         android:text="@string/fitness_category"
                         android:textColor="@color/surface"
                         android:textSize="13sp"
@@ -200,12 +209,13 @@
                     <TextView
                         android:id="@+id/tvCategory"
                         android:layout_width="wrap_content"
-                        android:layout_height="22dp"
+                        android:layout_height="24dp"
                         android:background="@drawable/bg_pill_blue"
+                        android:fontFamily="@font/afacad_flux"
                         android:gravity="center"
                         android:paddingStart="12dp"
                         android:paddingEnd="12dp"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/slate_dark"
                         android:textSize="11sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -235,12 +245,14 @@
                         android:contentDescription="@string/vo2_max"
                         android:padding="8dp"
                         android:src="@drawable/ic_pulse"
-                        app:tint="@color/text_primary" />
+                        app:tint="@color/slate_dark" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
+                        android:fontFamily="@font/afacad_flux"
+                        android:letterSpacing="0.05"
                         android:text="@string/vo2_max"
                         android:textColor="@color/text_variant"
                         android:textSize="11sp"
@@ -257,7 +269,8 @@
                             android:id="@+id/tvVo2"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="@color/text_primary"
+                            android:fontFamily="@font/source_code_pro"
+                            android:textColor="@color/slate_dark"
                             android:textSize="26sp"
                             android:textStyle="bold" />
 
@@ -265,6 +278,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="4dp"
+                            android:fontFamily="@font/radio_canada_big"
                             android:text="ml/kg"
                             android:textColor="@color/text_variant"
                             android:textSize="12sp" />
@@ -293,6 +307,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
+                        android:fontFamily="@font/afacad_flux"
+                        android:letterSpacing="0.05"
                         android:text="@string/test_duration"
                         android:textColor="@color/text_variant"
                         android:textSize="11sp"
@@ -309,8 +325,8 @@
                             android:id="@+id/tvDuration"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="monospace"
-                            android:textColor="@color/text_primary"
+                            android:fontFamily="@font/source_code_pro"
+                            android:textColor="@color/slate_dark"
                             android:textSize="26sp"
                             android:textStyle="bold" />
 
@@ -318,6 +334,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="4dp"
+                            android:fontFamily="@font/radio_canada_big"
                             android:text="@string/minutes"
                             android:textColor="@color/text_variant"
                             android:textSize="12sp" />
@@ -354,6 +371,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
+                        android:fontFamily="@font/afacad_flux"
+                        android:letterSpacing="0.05"
                         android:text="@string/max_speed_label"
                         android:textColor="@color/text_variant"
                         android:textSize="11sp"
@@ -370,7 +389,8 @@
                             android:id="@+id/tvMaxSpeed"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="@color/text_primary"
+                            android:fontFamily="@font/source_code_pro"
+                            android:textColor="@color/slate_dark"
                             android:textSize="26sp"
                             android:textStyle="bold" />
 
@@ -378,6 +398,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="4dp"
+                            android:fontFamily="@font/radio_canada_big"
                             android:text="@string/speed_unit"
                             android:textColor="@color/text_variant"
                             android:textSize="12sp" />
@@ -406,6 +427,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
+                        android:fontFamily="@font/afacad_flux"
+                        android:letterSpacing="0.05"
                         android:text="@string/distance_label"
                         android:textColor="@color/text_variant"
                         android:textSize="11sp"
@@ -422,7 +445,8 @@
                             android:id="@+id/tvDistance"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="@color/text_primary"
+                            android:fontFamily="@font/source_code_pro"
+                            android:textColor="@color/slate_dark"
                             android:textSize="26sp"
                             android:textStyle="bold" />
 
@@ -430,6 +454,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="4dp"
+                            android:fontFamily="@font/radio_canada_big"
                             android:text="@string/distance_unit"
                             android:textColor="@color/text_variant"
                             android:textSize="12sp" />
@@ -459,8 +484,9 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/afacad_flux"
                             android:text="@string/stage_breakdown_title"
-                            android:textColor="@color/text_primary"
+                            android:textColor="@color/slate_dark"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
@@ -468,6 +494,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
+                            android:fontFamily="@font/radio_canada_big"
                             android:text="@string/stage_breakdown_sub"
                             android:textColor="@color/text_variant"
                             android:textSize="12sp" />
@@ -479,6 +506,7 @@
                         android:layout_height="22dp"
                         android:layout_gravity="end|top"
                         android:background="@drawable/bg_pill_light"
+                        android:fontFamily="@font/afacad_flux"
                         android:gravity="center"
                         android:paddingStart="12dp"
                         android:paddingEnd="12dp"
@@ -501,6 +529,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
+                android:fontFamily="@font/afacad_flux"
                 android:letterSpacing="0.05"
                 android:text="@string/export_section_title"
                 android:textColor="@color/text_variant"
@@ -521,7 +550,6 @@
                     android:layout_weight="1"
                     android:background="@drawable/bg_btn_deep"
                     android:clickable="true"
-                    android:elevation="2dp"
                     android:focusable="true"
                     android:gravity="center"
                     android:orientation="horizontal">
@@ -530,13 +558,14 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:contentDescription="@string/export_pdf"
-                        android:src="@drawable/ic_schedule"
+                        android:src="@drawable/ic_pdf"
                         app:tint="@color/surface" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
+                        android:fontFamily="@font/radio_canada_big"
                         android:text="@string/export_pdf"
                         android:textColor="@color/surface"
                         android:textSize="14sp"
@@ -551,7 +580,6 @@
                     android:layout_weight="1"
                     android:background="@drawable/bg_button_primary"
                     android:clickable="true"
-                    android:elevation="2dp"
                     android:focusable="true"
                     android:gravity="center"
                     android:orientation="horizontal">
@@ -560,15 +588,16 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:contentDescription="@string/export_png"
-                        android:src="@drawable/ic_visibility"
-                        app:tint="@color/text_primary" />
+                        android:src="@drawable/ic_image"
+                        app:tint="@color/slate_dark" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
+                        android:fontFamily="@font/radio_canada_big"
                         android:text="@string/export_png"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/slate_dark"
                         android:textSize="14sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -578,10 +607,48 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
+                android:fontFamily="@font/radio_canada_big"
                 android:gravity="center"
                 android:text="@string/export_note"
                 android:textColor="@color/text_variant"
                 android:textSize="12sp" />
+
+            <!-- Garis Pemisah (Divider) -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="20dp"
+                android:background="@color/outline_variant" />
+
+            <!-- Tombol Hapus Riwayat Tes -->
+            <LinearLayout
+                android:id="@+id/btnDeleteHistory"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_btn_delete"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@string/delete_history"
+                    android:src="@drawable/ic_delete"
+                    app:tint="@color/error" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:fontFamily="@font/radio_canada_big"
+                    android:text="@string/delete_history"
+                    android:textColor="@color/error"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

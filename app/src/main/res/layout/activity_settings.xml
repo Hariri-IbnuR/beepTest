@@ -29,7 +29,7 @@
                 android:contentDescription="@string/settings_title"
                 android:padding="10dp"
                 android:src="@drawable/ic_arrow_back"
-                app:tint="@color/text_primary" />
+                app:tint="@color/slate_dark" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -40,6 +40,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:fontFamily="@font/afacad_flux"
                     android:letterSpacing="0.05"
                     android:text="@string/brand"
                     android:textColor="@color/deep_blue"
@@ -50,8 +51,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
+                    android:fontFamily="@font/afacad_flux"
                     android:text="@string/settings_title"
-                    android:textColor="@color/text_primary"
+                    android:textColor="@color/slate_dark"
                     android:textSize="28sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -66,6 +68,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:fontFamily="@font/afacad_flux"
                 android:letterSpacing="0.05"
                 android:text="@string/personal_data"
                 android:textColor="@color/text_variant"
@@ -79,6 +82,7 @@
                 android:layout_gravity="end"
                 android:clickable="true"
                 android:focusable="true"
+                android:fontFamily="@font/radio_canada_big"
                 android:text="@string/edit"
                 android:textColor="@color/ocean_blue"
                 android:textSize="12sp"
@@ -115,6 +119,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_weight="1"
+                    android:fontFamily="@font/radio_canada_big"
                     android:text="@string/name"
                     android:textColor="@color/text_variant"
                     android:textSize="14sp" />
@@ -123,7 +128,8 @@
                     android:id="@+id/tvName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary"
+                    android:fontFamily="@font/radio_canada_big"
+                    android:textColor="@color/slate_dark"
                     android:textSize="14sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -153,6 +159,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_weight="1"
+                    android:fontFamily="@font/radio_canada_big"
                     android:text="@string/age"
                     android:textColor="@color/text_variant"
                     android:textSize="14sp" />
@@ -161,7 +168,8 @@
                     android:id="@+id/tvAge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary"
+                    android:fontFamily="@font/radio_canada_big"
+                    android:textColor="@color/slate_dark"
                     android:textSize="14sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -191,6 +199,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_weight="1"
+                    android:fontFamily="@font/radio_canada_big"
                     android:text="@string/gender"
                     android:textColor="@color/text_variant"
                     android:textSize="14sp" />
@@ -199,7 +208,8 @@
                     android:id="@+id/tvGender"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary"
+                    android:fontFamily="@font/radio_canada_big"
+                    android:textColor="@color/slate_dark"
                     android:textSize="14sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -210,6 +220,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
+            android:fontFamily="@font/afacad_flux"
             android:letterSpacing="0.05"
             android:text="@string/audio_feedback"
             android:textColor="@color/text_variant"
@@ -251,14 +262,16 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/radio_canada_big"
                         android:text="@string/sound_title"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/slate_dark"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/radio_canada_big"
                         android:text="@string/sound_desc"
                         android:textColor="@color/text_variant"
                         android:textSize="12sp" />
@@ -301,14 +314,16 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/radio_canada_big"
                         android:text="@string/haptic_title"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/slate_dark"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/radio_canada_big"
                         android:text="@string/haptic_desc"
                         android:textColor="@color/text_variant"
                         android:textSize="12sp" />
@@ -351,14 +366,16 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/radio_canada_big"
                         android:text="@string/voice_guide_title"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/slate_dark"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/radio_canada_big"
                         android:text="@string/voice_guide_desc"
                         android:textColor="@color/text_variant"
                         android:textSize="12sp" />
@@ -377,6 +394,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
+            android:fontFamily="@font/afacad_flux"
             android:letterSpacing="0.05"
             android:text="@string/test_config"
             android:textColor="@color/text_variant"
@@ -422,14 +440,16 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/radio_canada_big"
                             android:text="@string/countdown_title"
-                            android:textColor="@color/text_primary"
+                            android:textColor="@color/slate_dark"
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/radio_canada_big"
                             android:text="@string/countdown_desc"
                             android:textColor="@color/text_variant"
                             android:textSize="12sp" />
@@ -448,6 +468,7 @@
                         android:layout_height="38dp"
                         android:layout_marginEnd="4dp"
                         android:layout_weight="1"
+                        android:fontFamily="@font/radio_canada_big"
                         android:gravity="center"
                         android:text="@string/chip_0"
                         android:textSize="14sp"
@@ -460,6 +481,7 @@
                         android:layout_marginStart="4dp"
                         android:layout_marginEnd="4dp"
                         android:layout_weight="1"
+                        android:fontFamily="@font/radio_canada_big"
                         android:gravity="center"
                         android:text="@string/chip_3"
                         android:textSize="14sp"
@@ -471,6 +493,7 @@
                         android:layout_height="38dp"
                         android:layout_marginStart="4dp"
                         android:layout_weight="1"
+                        android:fontFamily="@font/radio_canada_big"
                         android:gravity="center"
                         android:text="@string/chip_5"
                         android:textSize="14sp"
@@ -508,14 +531,16 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/radio_canada_big"
                         android:text="@string/track_title"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/slate_dark"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/radio_canada_big"
                         android:text="@string/track_desc"
                         android:textColor="@color/text_variant"
                         android:textSize="12sp" />
@@ -525,6 +550,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="24dp"
                     android:background="@drawable/bg_pill_light"
+                    android:fontFamily="@font/afacad_flux"
                     android:gravity="center"
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp"

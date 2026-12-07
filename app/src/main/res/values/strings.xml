@@ -88,6 +88,12 @@
     <string name="export_pdf">Ekspor PDF</string>
     <string name="export_png">Ekspor PNG</string>
     <string name="export_note">Mencakup rincian lengkap Stage &amp; Shuttle untuk sesi ini.</string>
+    <string name="delete_history">Hapus Riwayat Tes</string>
+    <string name="delete_history_confirm_title">Hapus Riwayat</string>
+    <string name="delete_history_confirm_msg">Apakah Anda yakin ingin menghapus riwayat tes ini?</string>
+    <string name="delete">Hapus</string>
+    <string name="cancel">Batal</string>
+    <string name="delete_ok">Riwayat berhasil dihapus</string>
 
     <!-- Settings -->
     <string name="settings_title">Pengaturan</string>

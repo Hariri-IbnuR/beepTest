@@ -18,47 +18,65 @@
         android:paddingEnd="20dp"
         android:paddingBottom="24dp">
 
+        <!-- Top Check Circle Badge -->
         <FrameLayout
             android:layout_width="64dp"
             android:layout_height="64dp"
             android:layout_gravity="center_horizontal"
-            android:background="@drawable/bg_circle_primary"
-            android:elevation="6dp">
+            android:background="@drawable/bg_pill_blue">
 
             <ImageView
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:layout_gravity="center"
+                android:contentDescription="@string/result_title"
                 android:src="@drawable/ic_check"
-                app:tint="@color/text_primary" />
+                app:tint="@color/slate_dark" />
         </FrameLayout>
 
+        <!-- Tag, Title, Subtitle -->
         <TextView
+            android:id="@+id/tvResultHeaderTag"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/afacad_flux"
             android:gravity="center"
-            android:text="@string/result_title"
-            android:textColor="@color/text_primary"
-            android:textSize="26sp"
+            android:letterSpacing="0.1"
+            android:text="TES SELESAI"
+            android:textColor="@color/deep_blue"
+            android:textSize="11sp"
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tvResultTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/afacad_flux"
+            android:gravity="center"
+            android:text="@string/result_title"
+            android:textColor="@color/slate_dark"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvResultSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
+            android:fontFamily="@font/radio_canada_big"
             android:gravity="center"
             android:text="@string/result_subtitle"
             android:textColor="@color/text_variant"
             android:textSize="14sp" />
 
-        <!-- KARTU BIRU: SKOR AKHIR -->
+        <!-- KARTU BIRU UTAMA: SKOR AKHIR -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:background="@drawable/bg_card_deep"
-            android:elevation="6dp"
             android:orientation="vertical"
             android:paddingStart="24dp"
             android:paddingTop="24dp"
@@ -68,6 +86,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:fontFamily="@font/afacad_flux"
                 android:gravity="center"
                 android:letterSpacing="0.1"
                 android:text="@string/final_score"
@@ -92,6 +111,7 @@
                         android:id="@+id/tvStageValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/afacad_flux"
                         android:text="6"
                         android:textColor="@color/surface"
                         android:textSize="40sp"
@@ -101,6 +121,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
+                        android:fontFamily="@font/afacad_flux"
                         android:letterSpacing="0.1"
                         android:text="@string/stage"
                         android:textColor="@color/brand_light"
@@ -111,7 +132,7 @@
                 <View
                     android:layout_width="1dp"
                     android:layout_height="match_parent"
-                    android:background="@color/deep_blue" />
+                    android:background="@color/secondary" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -124,6 +145,7 @@
                         android:id="@+id/tvShuttleValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/afacad_flux"
                         android:text="4"
                         android:textColor="@color/surface"
                         android:textSize="40sp"
@@ -133,6 +155,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
+                        android:fontFamily="@font/afacad_flux"
                         android:letterSpacing="0.1"
                         android:text="@string/shuttle"
                         android:textColor="@color/brand_light"
@@ -155,6 +178,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:fontFamily="@font/radio_canada_big"
                     android:text="@string/fitness_category"
                     android:textColor="@color/surface"
                     android:textSize="14sp"
@@ -163,19 +187,20 @@
                 <TextView
                     android:id="@+id/tvCategory"
                     android:layout_width="wrap_content"
-                    android:layout_height="22dp"
+                    android:layout_height="24dp"
                     android:background="@drawable/bg_pill_blue"
+                    android:fontFamily="@font/afacad_flux"
                     android:gravity="center"
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp"
                     android:text="Baik"
-                    android:textColor="@color/text_primary"
-                    android:textSize="11sp"
+                    android:textColor="@color/slate_dark"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- DUA KARTU KECIL -->
+        <!-- DUA KARTU KECIL (EST VO2 MAX & DURASI) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -196,17 +221,20 @@
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:background="@drawable/bg_icon_violet"
+                    android:contentDescription="@string/vo2_max"
                     android:padding="10dp"
                     android:src="@drawable/ic_pulse"
-                    app:tint="@color/text_primary" />
+                    app:tint="@color/slate_dark" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
+                    android:fontFamily="@font/afacad_flux"
+                    android:letterSpacing="0.05"
                     android:text="@string/vo2_max"
                     android:textColor="@color/text_variant"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -214,14 +242,16 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="38,0"
-                    android:textColor="@color/text_primary"
+                    android:fontFamily="@font/source_code_pro"
+                    android:text="38.8"
+                    android:textColor="@color/slate_dark"
                     android:textSize="30sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:fontFamily="@font/radio_canada_big"
                     android:text="@string/vo2_unit"
                     android:textColor="@color/text_variant"
                     android:textSize="12sp" />
@@ -241,6 +271,7 @@
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:background="@drawable/bg_icon_light"
+                    android:contentDescription="@string/test_duration"
                     android:padding="10dp"
                     android:src="@drawable/ic_schedule"
                     app:tint="@color/deep_blue" />
@@ -249,9 +280,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
+                    android:fontFamily="@font/afacad_flux"
+                    android:letterSpacing="0.05"
                     android:text="@string/test_duration"
                     android:textColor="@color/text_variant"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -259,21 +292,23 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="03:15"
-                    android:textColor="@color/text_primary"
+                    android:fontFamily="@font/source_code_pro"
+                    android:text="07:12"
+                    android:textColor="@color/slate_dark"
                     android:textSize="30sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:fontFamily="@font/radio_canada_big"
                     android:text="@string/minutes"
                     android:textColor="@color/text_variant"
                     android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- KARTU LEBAR: KECEPATAN -->
+        <!-- KARTU LEBAR: KECEPATAN SHUTTLE -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -287,6 +322,7 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:background="@drawable/bg_icon_light"
+                android:contentDescription="@string/final_speed"
                 android:padding="10dp"
                 android:src="@drawable/ic_speed"
                 app:tint="@color/deep_blue" />
@@ -301,9 +337,11 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:fontFamily="@font/afacad_flux"
+                    android:letterSpacing="0.05"
                     android:text="@string/final_speed"
-                    android:textColor="@color/text_primary"
-                    android:textSize="15sp"
+                    android:textColor="@color/text_variant"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -311,13 +349,41 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="9,0 km/jam · Jarak total 1.240 m"
+                    android:fontFamily="@font/radio_canada_big"
+                    android:text="Maks. di Stage 6 · Shuttle 4"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="end|bottom"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvSpeedValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/source_code_pro"
+                    android:text="11.0"
+                    android:textColor="@color/slate_dark"
+                    android:textSize="30sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginBottom="4dp"
+                    android:fontFamily="@font/radio_canada_big"
+                    android:text="km/jam"
                     android:textColor="@color/text_variant"
                     android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- TOMBOL -->
+        <!-- TOMBOL AKSI -->
         <LinearLayout
             android:id="@+id/btnSave"
             android:layout_width="match_parent"
@@ -325,7 +391,6 @@
             android:layout_marginTop="24dp"
             android:background="@drawable/bg_btn_deep"
             android:clickable="true"
-            android:elevation="4dp"
             android:focusable="true"
             android:gravity="center"
             android:orientation="horizontal">
@@ -333,6 +398,7 @@
             <ImageView
                 android:layout_width="18dp"
                 android:layout_height="18dp"
+                android:contentDescription="@string/save_to_history"
                 android:src="@drawable/ic_history"
                 app:tint="@color/surface" />
 
@@ -341,6 +407,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
+                android:fontFamily="@font/radio_canada_big"
                 android:text="@string/save_to_history"
                 android:textColor="@color/surface"
                 android:textSize="15sp"
@@ -350,7 +417,7 @@
         <LinearLayout
             android:id="@+id/btnRetry"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
+            android:layout_height="52dp"
             android:layout_marginTop="12dp"
             android:background="@drawable/bg_btn_outline"
             android:clickable="true"
@@ -360,6 +427,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:fontFamily="@font/radio_canada_big"
                 android:text="@string/retry_test"
                 android:textColor="@color/deep_blue"
                 android:textSize="16sp"
@@ -371,10 +439,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
+            android:fontFamily="@font/radio_canada_big"
             android:gravity="center"
             android:padding="12dp"
             android:text="@string/back_home"
             android:textColor="@color/text_variant"
-            android:textSize="12sp" />
+            android:textSize="13sp" />
     </LinearLayout>
 </ScrollView>
