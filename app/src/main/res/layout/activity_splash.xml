@@ -33,17 +33,17 @@
         app:layout_constraintVertical_bias="0.48">
 
         <FrameLayout
-            android:layout_width="160dp"
-            android:layout_height="160dp"
-            android:background="@drawable/bg_splash_circle">
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:background="@drawable/bg_splash_solid_circle">
 
             <ImageView
-                android:layout_width="56dp"
-                android:layout_height="56dp"
+                android:layout_width="98dp"
+                android:layout_height="98dp"
                 android:layout_gravity="center"
                 android:contentDescription="@string/app_name"
-                android:src="@drawable/ic_run"
-                app:tint="@color/slate_dark" />
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_logo_transparent" />
         </FrameLayout>
 
         <TextView

@@ -30,4 +30,10 @@
         <item name="thumbTint">@color/switch_thumb_color</item>
         <item name="useMaterialThemeColors">false</item>
     </style>
+
+    <!-- Circular shape appearance overlay for ShapeableImageView -->
+    <style name="ShapeAppearanceOverlay.App.CircleImage" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
 </resources>
