@@ -2,9 +2,9 @@ package lat.pam.beeptest
 
 import android.content.Context
 import java.text.SimpleDateFormat
-import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import kotlin.math.roundToInt
 
 data class TestResult(
     val level: Int,
@@ -45,7 +45,7 @@ class Prefs(context: Context) {
         get() = sp.getString("name", "") ?: ""
         set(v) = sp.edit().putString("name", v).apply()
 
-    /** Format MM/dd/yyyy */
+    /** Format MM/dd/yyyy atau dd/MM/yyyy */
     var birthDate: String
         get() = sp.getString("birth", "") ?: ""
         set(v) = sp.edit().putString("birth", v).apply()
@@ -77,14 +77,21 @@ class Prefs(context: Context) {
 
     val hasProfile: Boolean get() = name.isNotBlank() && birthDate.isNotBlank()
 
+    /**
+     * Menghitung umur dalam tahun yang dibulatkan ke integer terdekat
+     * Sesuai aturan Léger et al. (1988) & Science For Sport: "age (years - rounded to the nearest integer)"
+     */
     fun ageYears(): Int {
-        val fmt = SimpleDateFormat("MM/dd/yyyy", Locale.US)
-        val born = runCatching { fmt.parse(birthDate) }.getOrNull() ?: return 20
-        val b = Calendar.getInstance().apply { time = born }
-        val n = Calendar.getInstance()
-        var age = n.get(Calendar.YEAR) - b.get(Calendar.YEAR)
-        if (n.get(Calendar.DAY_OF_YEAR) < b.get(Calendar.DAY_OF_YEAR)) age--
-        return age.coerceAtLeast(1)
+        if (birthDate.isBlank()) return 20
+        val born = runCatching {
+            SimpleDateFormat("MM/dd/yyyy", Locale.US).parse(birthDate)
+        }.getOrNull() ?: runCatching {
+            SimpleDateFormat("dd/MM/yyyy", Locale.US).parse(birthDate)
+        }.getOrNull() ?: return 20
+
+        val diffMs = System.currentTimeMillis() - born.time
+        val diffYears = diffMs.toDouble() / (365.25 * 24 * 60 * 60 * 1000.0)
+        return diffYears.roundToInt().coerceIn(1, 120)
     }
 
     fun saveResult(r: TestResult) {
@@ -94,11 +101,8 @@ class Prefs(context: Context) {
     }
 
     fun deleteResult(timestamp: Long) {
-        val currentHistory = history()
-        val updated = currentHistory.filterNot { it.timestamp == timestamp }
-        val lines = updated.joinToString("\n") { r ->
-            "${r.level}|${r.shuttle}|${r.vo2}|${r.timestamp}|${r.durationMs}"
-        }
+        val newHistory = history().filter { it.timestamp != timestamp }
+        val lines = newHistory.joinToString("\n") { "${it.level}|${it.shuttle}|${it.vo2}|${it.timestamp}|${it.durationMs}" }
         sp.edit().putString("history", lines).apply()
     }
 

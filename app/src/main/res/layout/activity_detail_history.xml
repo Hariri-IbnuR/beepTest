@@ -152,10 +152,11 @@
                             android:textStyle="bold" />
                     </LinearLayout>
 
+                    <!-- Garis Pemisah Vertikal -->
                     <View
                         android:layout_width="1dp"
                         android:layout_height="match_parent"
-                        android:background="@color/secondary" />
+                        android:background="#33FFFFFF" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -188,13 +189,13 @@
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="44dp"
-                    android:layout_marginTop="18dp"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="20dp"
                     android:background="@drawable/bg_bar_navy"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="12dp">
+                    android:paddingStart="18dp"
+                    android:paddingEnd="14dp">
 
                     <TextView
                         android:layout_width="0dp"
@@ -203,7 +204,7 @@
                         android:fontFamily="@font/radio_canada_big"
                         android:text="@string/fitness_category"
                         android:textColor="@color/surface"
-                        android:textSize="13sp"
+                        android:textSize="14sp"
                         android:textStyle="bold" />
 
                     <TextView

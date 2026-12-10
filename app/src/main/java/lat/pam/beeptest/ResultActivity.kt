@@ -33,12 +33,10 @@ class ResultActivity : AppCompatActivity() {
         val durationMs = intent.getLongExtra(EXTRA_DURATION_MS, 0L)
 
         val idLocale = Locale("id", "ID")
-        val speedStr = String.format(idLocale, "%.1f", BeepTestEngine.speedKmh(level))
         val totalSec = durationMs / 1000
-
         val categoryStr = BeepTestEngine.category(level, shuttle, prefs.isMale, prefs.ageYears())
 
-        // Dynamic encouragement message based on performance / category (Positive tone, no negative connotation!)
+        // Dynamic encouragement message based on performance
         val (titleMsg, subMsg) = when (categoryStr) {
             "Istimewa", "Sangat Baik", "Baik" -> {
                 Pair("Kerja bagus!", "Kamu menyelesaikan sesi hari ini dengan kuat.")
@@ -62,8 +60,6 @@ class ResultActivity : AppCompatActivity() {
         binding.tvCategory.text = categoryStr
         binding.tvVo2.text = String.format(idLocale, "%.1f", vo2)
         binding.tvDuration.text = String.format(Locale.US, "%02d:%02d", totalSec / 60, totalSec % 60)
-        binding.tvSpeedDesc.text = "Maks. di Stage $level · Shuttle $shuttle"
-        binding.tvSpeedValue.text = speedStr
 
         binding.btnSave.setOnClickListener {
             if (saved) return@setOnClickListener
