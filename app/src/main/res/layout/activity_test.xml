@@ -8,6 +8,7 @@
     android:keepScreenOn="true"
     android:padding="24dp">
 
+    <!-- Status Header -->
     <LinearLayout
         android:id="@+id/rowStatus"
         android:layout_width="wrap_content"
@@ -23,20 +24,24 @@
             android:background="@drawable/bg_dot" />
 
         <TextView
+            android:id="@+id/tvStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
+            android:fontFamily="@font/afacad_flux"
+            android:letterSpacing="0.05"
             android:text="@string/test_running"
-            android:textColor="@color/primary_dark"
+            android:textColor="@color/deep_blue"
             android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
 
+    <!-- Stage & Shuttle Counters -->
     <LinearLayout
         android:id="@+id/rowStats"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="72dp"
+        android:layout_marginTop="56dp"
         android:orientation="horizontal"
         app:layout_constraintTop_toBottomOf="@id/rowStatus">
 
@@ -50,8 +55,10 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:fontFamily="@font/afacad_flux"
+                android:letterSpacing="0.1"
                 android:text="@string/stage"
-                android:textColor="@color/text_secondary"
+                android:textColor="@color/text_variant"
                 android:textSize="11sp"
                 android:textStyle="bold" />
 
@@ -59,17 +66,18 @@
                 android:id="@+id/tvStage"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="monospace"
-                android:text="1"
-                android:textColor="@color/text_primary"
-                android:textSize="28sp"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/afacad_flux"
+                android:text="3"
+                android:textColor="@color/slate_dark"
+                android:textSize="36sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
         <View
             android:layout_width="1dp"
             android:layout_height="match_parent"
-            android:background="@color/border" />
+            android:background="@color/outline_variant" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -81,8 +89,10 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:fontFamily="@font/afacad_flux"
+                android:letterSpacing="0.1"
                 android:text="@string/shuttle"
-                android:textColor="@color/text_secondary"
+                android:textColor="@color/text_variant"
                 android:textSize="11sp"
                 android:textStyle="bold" />
 
@@ -90,19 +100,21 @@
                 android:id="@+id/tvShuttle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="monospace"
-                android:text="1"
-                android:textColor="@color/text_primary"
-                android:textSize="28sp"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/afacad_flux"
+                android:text="4"
+                android:textColor="@color/slate_dark"
+                android:textSize="36sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
 
+    <!-- Timer Circle Ring (Perfectly Concentric & Symmetric) -->
     <FrameLayout
         android:id="@+id/ringContainer"
         android:layout_width="220dp"
         android:layout_height="220dp"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="28dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/rowStats">
@@ -110,27 +122,26 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@drawable/bg_ring_inner"
-            android:elevation="4dp" />
+            android:background="@drawable/bg_ring_inner" />
 
         <com.google.android.material.progressindicator.CircularProgressIndicator
             android:id="@+id/progressRing"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:elevation="6dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
             android:max="1000"
             android:progress="1000"
-            app:indicatorColor="@color/primary"
+            app:indicatorColor="@color/sky_blue"
             app:indicatorDirectionCircular="counterclockwise"
-            app:indicatorSize="208dp"
-            app:trackColor="@color/track"
-            app:trackThickness="10dp" />
+            app:indicatorInset="0dp"
+            app:indicatorSize="202dp"
+            app:trackColor="@color/outline_variant"
+            app:trackThickness="8dp" />
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:elevation="8dp"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -138,72 +149,85 @@
                 android:id="@+id/tvTimer"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="monospace"
-                android:text="09.00s"
-                android:textColor="@color/text_primary"
+                android:fontFamily="@font/source_code_pro"
+                android:text="07.58s"
+                android:textColor="@color/slate_dark"
                 android:textSize="34sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/afacad_flux"
+                android:letterSpacing="0.1"
                 android:text="@string/seconds"
-                android:textColor="@color/text_secondary"
+                android:textColor="@color/text_variant"
                 android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </FrameLayout>
 
+    <!-- Rhythm Card -->
     <LinearLayout
         android:id="@+id/cardRhythm"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="28dp"
         android:background="@drawable/bg_card"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="14dp"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="14dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/ringContainer">
 
         <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="@drawable/bg_icon_light"
+            android:contentDescription="@string/keep_rhythm"
+            android:padding="6dp"
             android:src="@drawable/ic_pulse"
-            app:tint="@color/primary_dark" />
+            app:tint="@color/deep_blue" />
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="14dp"
             android:orientation="vertical">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:fontFamily="@font/radio_canada_big"
                 android:text="@string/keep_rhythm"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/slate_dark"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/radio_canada_big"
                 android:text="@string/return_after_beep"
-                android:textColor="@color/text_secondary"
+                android:textColor="@color/text_variant"
                 android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>
 
+    <!-- Action Button "KETUK UNTUK AKHIRI" -->
     <Button
         android:id="@+id/btnEnd"
         android:layout_width="match_parent"
-        android:layout_height="68dp"
+        android:layout_height="64dp"
         android:background="@drawable/bg_button_primary"
-        android:elevation="6dp"
+        android:fontFamily="@font/afacad_flux"
+        android:letterSpacing="0.05"
         android:text="@string/tap_to_end"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/slate_dark"
         android:textSize="16sp"
         android:textStyle="bold"
         app:backgroundTint="@null"
@@ -213,9 +237,10 @@
         android:id="@+id/tvEndHint"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/radio_canada_big"
         android:text="@string/end_hint"
-        android:textColor="@color/text_secondary"
+        android:textColor="@color/text_variant"
         android:textSize="12sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

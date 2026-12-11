@@ -1,14 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#38BDF8</color>
-    <color name="primary_dark">#0369A1</color>
-    <color name="primary_deep">#075985</color>
-    <color name="bg">#EFF8FF</color>
-    <color name="surface">#FFFFFF</color>
+    <!-- Exact palette from Image 10 -->
+    <color name="primary">#006398</color>
+    <color name="primary_container">#E3F3FF</color>
+    <color name="primary_dark">#006398</color>
+    <color name="primary_deep">#00354A</color>
+
+    <color name="secondary">#0080AD</color>
+    <color name="tertiary">#2151DA</color>
+    <color name="tertiary_container">#DCE1FF</color>
+
+    <color name="surface">#F0F9FF</color>
+    <color name="surface_container">#FFFFFF</color>
+    <color name="surface_container_low">#E9F1FC</color>
     <color name="surface_tint">#E0F2FE</color>
-    <color name="icon_violet_bg">#E0E7FF</color>
+
+    <color name="outline">#707881</color>
+    <color name="outline_variant">#DBE3EE</color>
+
+    <color name="error">#BA1A1A</color>
+    <color name="coral_red">#F43F5E</color>
+    <color name="error_container">#FFEDEA</color>
+
+    <color name="ice_white">#F0F9FF</color>
+    <color name="ocean_blue">#0284C7</color>
+    <color name="pure_white">#FFFFFF</color>
+    <color name="sky_blue">#38BDF8</color>
+    <color name="slate_dark">#0F172A</color>
+
+    <!-- Semantic Aliases for Design Alignment -->
+    <color name="deep_blue">#006398</color>
+    <color name="navy">#00354A</color>
+    <color name="bg">#F0F9FF</color>
     <color name="text_primary">#0F172A</color>
     <color name="text_secondary">#475569</color>
-    <color name="border">#E2E8F0</color>
-    <color name="track">#DBE4EE</color>
+    <color name="text_variant">#3F4850</color>
+    <color name="border">#DBE3EE</color>
+    <color name="track">#DBE3EE</color>
+    <color name="brand_light">#E3F3FF</color>
+    <color name="chip_bg">#E9F1FC</color>
+    <color name="chart_stroke">#0284C7</color>
+    <color name="icon_violet_bg">#DCE1FF</color>
 </resources>

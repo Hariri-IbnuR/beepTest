@@ -15,9 +15,10 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.applySystemBarsPadding()
         prefs = Prefs(this)
 
-        // Pertama kali: minta data diri
+        // Pertama kali: minta data diri jika belum diisi
         if (!prefs.hasProfile) {
             startActivity(Intent(this, ProfileActivity::class.java))
         }
@@ -32,19 +33,32 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.btnSettings.setOnClickListener {
-            startActivity(Intent(this, ProfileActivity::class.java))
+            startActivity(Intent(this, SettingsActivity::class.java))
         }
 
-        binding.switchHaptic.isChecked = prefs.haptic
+        binding.cardLastResult.setOnClickListener {
+            val last = prefs.lastResult()
+            if (last != null) {
+                startActivity(
+                    Intent(this, DetailHistoryActivity::class.java)
+                        .putExtra(DetailHistoryActivity.EXTRA_TIMESTAMP, last.timestamp)
+                )
+            } else {
+                startActivity(Intent(this, HistoryActivity::class.java))
+            }
+        }
+
         binding.switchHaptic.setOnCheckedChangeListener { _, checked -> prefs.haptic = checked }
 
         binding.bottomNav.selectedItemId = R.id.nav_test
         binding.bottomNav.setOnItemSelectedListener {
             when (it.itemId) {
                 R.id.nav_history -> {
-                    // TODO: buka HistoryActivity (prefs.history())
-                    Toast.makeText(this, "Riwayat: ${prefs.history().size} tes", Toast.LENGTH_SHORT).show()
-                    binding.bottomNav.selectedItemId = R.id.nav_test
+                    startActivity(
+                        Intent(this, HistoryActivity::class.java)
+                            .addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+                    )
+                    overridePendingTransition(0, 0)
                     false
                 }
                 else -> true
@@ -54,10 +68,15 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        binding.switchHaptic.isChecked = prefs.haptic
+        binding.bottomNav.selectedItemId = R.id.nav_test
         val last = prefs.lastResult()
         if (last != null) {
             binding.tvLastResult.text = "Terakhir: ${last.label()}"
             binding.tvLastDate.text = last.dateLabel()
+        } else {
+            binding.tvLastResult.setText(R.string.no_result)
+            binding.tvLastDate.text = ""
         }
     }
 }

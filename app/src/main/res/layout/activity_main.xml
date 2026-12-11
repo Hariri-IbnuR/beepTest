@@ -10,10 +10,11 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
-        app:layout_constraintTop_toTopOf="parent"
+        android:scrollbars="none"
         app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -21,6 +22,7 @@
             android:orientation="vertical"
             android:padding="20dp">
 
+            <!-- Header -->
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -33,27 +35,30 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/afacad_flux"
+                        android:letterSpacing="0.05"
                         android:text="@string/brand"
-                        android:textColor="@color/primary_dark"
+                        android:textColor="@color/deep_blue"
                         android:textSize="11sp"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.05" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="@string/home_title"
-                        android:textColor="@color/text_primary"
-                        android:textSize="26sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
+                        android:fontFamily="@font/afacad_flux"
+                        android:text="@string/home_title"
+                        android:textColor="@color/slate_dark"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/radio_canada_big"
                         android:text="@string/home_subtitle"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="@color/text_variant"
                         android:textSize="14sp" />
                 </LinearLayout>
 
@@ -62,20 +67,21 @@
                     android:layout_width="44dp"
                     android:layout_height="44dp"
                     android:layout_gravity="end|top"
-                    android:background="@drawable/bg_card"
-                    android:contentDescription="Pengaturan"
+                    android:background="@drawable/bg_circle_button"
+                    android:contentDescription="@string/settings_title"
+                    android:padding="10dp"
                     android:src="@drawable/ic_settings"
-                    app:tint="@color/text_primary" />
+                    app:tint="@color/slate_dark" />
             </FrameLayout>
 
-            <!-- Tombol Mulai -->
+            <!-- Tombol Mulai (Large Circle) -->
             <FrameLayout
                 android:id="@+id/btnStart"
                 android:layout_width="220dp"
                 android:layout_height="220dp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="32dp"
-                android:layout_marginBottom="32dp"
+                android:layout_marginTop="28dp"
+                android:layout_marginBottom="28dp"
                 android:background="@drawable/bg_start_button"
                 android:clickable="true"
                 android:focusable="true">
@@ -90,15 +96,17 @@
                     <ImageView
                         android:layout_width="28dp"
                         android:layout_height="28dp"
+                        android:contentDescription="@string/start_test"
                         android:src="@drawable/ic_arrow_forward"
-                        app:tint="@color/text_primary" />
+                        app:tint="@color/slate_dark" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
+                        android:fontFamily="@font/afacad_flux"
                         android:text="@string/start_test"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/slate_dark"
                         android:textSize="20sp"
                         android:textStyle="bold" />
 
@@ -106,8 +114,9 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
+                        android:fontFamily="@font/radio_canada_big"
                         android:text="@string/tap_to_start"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/slate_dark"
                         android:textSize="12sp" />
                 </LinearLayout>
             </FrameLayout>
@@ -118,30 +127,35 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_card"
+                android:clickable="true"
+                android:focusable="true"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="16dp">
 
                 <ImageView
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
                     android:background="@drawable/bg_icon_light"
-                    android:padding="12dp"
+                    android:contentDescription="@string/last_result_label"
+                    android:padding="10dp"
                     android:src="@drawable/ic_trophy"
-                    app:tint="@color/primary_dark" />
+                    app:tint="@color/deep_blue" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
+                    android:layout_marginStart="14dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/afacad_flux"
+                        android:letterSpacing="0.05"
                         android:text="@string/last_result_label"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="@color/deep_blue"
                         android:textSize="11sp"
                         android:textStyle="bold" />
 
@@ -150,8 +164,9 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
+                        android:fontFamily="@font/afacad_flux"
                         android:text="@string/no_result"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/slate_dark"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -160,15 +175,17 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:textColor="@color/text_secondary"
+                        android:fontFamily="@font/radio_canada_big"
+                        android:textColor="@color/text_variant"
                         android:textSize="12sp" />
                 </LinearLayout>
 
                 <ImageView
                     android:layout_width="20dp"
                     android:layout_height="20dp"
+                    android:contentDescription="@string/last_result_label"
                     android:src="@drawable/ic_chevron_right"
-                    app:tint="@color/text_primary" />
+                    app:tint="@color/slate_dark" />
             </LinearLayout>
 
             <!-- Panduan -->
@@ -181,25 +198,28 @@
                 android:padding="16dp">
 
                 <ImageView
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
                     android:background="@drawable/bg_icon_dark"
-                    android:padding="12dp"
+                    android:contentDescription="@string/guide_title"
+                    android:padding="10dp"
                     android:src="@drawable/ic_ruler"
-                    app:tint="@color/surface" />
+                    app:tint="@color/pure_white" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
+                    android:layout_marginStart="14dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/afacad_flux"
+                        android:letterSpacing="0.05"
                         android:text="@string/guide_label"
-                        android:textColor="@color/primary_dark"
+                        android:textColor="@color/deep_blue"
                         android:textSize="11sp"
                         android:textStyle="bold" />
 
@@ -207,8 +227,9 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
+                        android:fontFamily="@font/afacad_flux"
                         android:text="@string/guide_title"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/slate_dark"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -216,8 +237,9 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
+                        android:fontFamily="@font/radio_canada_big"
                         android:text="@string/guide_desc"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="@color/text_variant"
                         android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -227,44 +249,49 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
+                android:layout_marginBottom="16dp"
                 android:background="@drawable/bg_card"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="16dp">
 
                 <ImageView
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
                     android:background="@drawable/bg_icon_violet"
-                    android:padding="12dp"
+                    android:contentDescription="@string/haptic_title"
+                    android:padding="10dp"
                     android:src="@drawable/ic_vibration"
-                    app:tint="@color/text_primary" />
+                    app:tint="@color/tertiary" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
+                    android:layout_marginStart="14dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/radio_canada_big"
                         android:text="@string/haptic_title"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/slate_dark"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/radio_canada_big"
                         android:text="@string/haptic_desc"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="@color/text_variant"
                         android:textSize="12sp" />
                 </LinearLayout>
 
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/switchHaptic"
+                    style="@style/Widget.BleepTest.Switch"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="true" />
@@ -276,10 +303,10 @@
         android:id="@+id/bottomNav"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/surface"
+        android:background="@color/surface_container"
         app:itemActiveIndicatorStyle="@style/Widget.Material3.BottomNavigationView.ActiveIndicator"
         app:itemIconTint="@color/primary_dark"
-        app:itemTextColor="@color/text_primary"
+        app:itemTextColor="@color/slate_dark"
         app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
